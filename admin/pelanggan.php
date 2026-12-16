@@ -11,15 +11,43 @@ header("Pragma: no-cache");
 
 require_once "../config/koneksi.php";
 
+$pesan = "";
+
+// Proses mengubah status pelanggan
+if (isset($_POST['ubah_status'])) {
+
+    $id_user = $_POST['id_user'];
+    $status = $_POST['status'];
+
+    if (in_array($status, ['aktif', 'nonaktif'])) {
+
+        $query = $pdo->prepare("
+            UPDATE users
+            SET status = ?
+            WHERE id_user = ?
+            AND role = 'pelanggan'
+        ");
+
+        $query->execute([$status, $id_user]);
+    }
+
+    header("Location: pelanggan.php");
+    exit;
+}
+
 // Mengambil data pelanggan
 $sql = "SELECT
             users.id_user,
             users.nama,
             users.email,
+            users.status,
+
             (SELECT COUNT(*) FROM hewan
              WHERE hewan.id_user = users.id_user) AS jumlah_hewan,
+
             (SELECT COUNT(*) FROM booking
              WHERE booking.id_user = users.id_user) AS jumlah_booking
+
         FROM users
         WHERE users.role = 'pelanggan'
         ORDER BY users.id_user DESC";
@@ -170,6 +198,8 @@ $data_pelanggan = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <th>Email</th>
                                     <th>Jumlah Hewan</th>
                                     <th>Jumlah Booking</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
 
@@ -177,9 +207,10 @@ $data_pelanggan = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 <?php $no = 1; ?>
 
-                                <?php foreach ($data_pelanggan as $pelanggan) { ?>
+                                <?php foreach ($data_pelanggan as $pelanggan): ?>
 
                                     <tr>
+
                                         <td><?= $no++; ?></td>
 
                                         <td>
@@ -197,19 +228,92 @@ $data_pelanggan = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         <td>
                                             <?= $pelanggan['jumlah_booking']; ?> Booking
                                         </td>
+
+                                        <td>
+                                            <?php if ($pelanggan['status'] == 'aktif'): ?>
+                                                <span class="badge text-bg-success">
+                                                    Aktif
+                                                </span>
+                                            <?php else: ?>
+                                                <span class="badge text-bg-danger">
+                                                    Nonaktif
+                                                </span>
+                                            <?php endif; ?>
+                                        </td>
+
+                                        <td>
+
+                                            <a href="edit_pelanggan.php?id=<?= $pelanggan['id_user']; ?>"
+                                               class="btn btn-warning btn-sm">
+                                                <i class="bi bi-pencil"></i>
+                                                Edit
+                                            </a>
+
+                                            <?php if ($pelanggan['status'] == 'aktif'): ?>
+
+                                                <form method="POST" class="d-inline">
+
+                                                    <input type="hidden"
+                                                           name="id_user"
+                                                           value="<?= $pelanggan['id_user']; ?>">
+
+                                                    <input type="hidden"
+                                                           name="status"
+                                                           value="nonaktif">
+
+                                                    <button type="submit"
+                                                            name="ubah_status"
+                                                            class="btn btn-danger btn-sm"
+                                                            onclick="return confirm('Yakin ingin menonaktifkan pelanggan ini?')">
+
+                                                        <i class="bi bi-person-x"></i>
+                                                        Nonaktifkan
+
+                                                    </button>
+
+                                                </form>
+
+                                            <?php else: ?>
+
+                                                <form method="POST" class="d-inline">
+
+                                                    <input type="hidden"
+                                                           name="id_user"
+                                                           value="<?= $pelanggan['id_user']; ?>">
+
+                                                    <input type="hidden"
+                                                           name="status"
+                                                           value="aktif">
+
+                                                    <button type="submit"
+                                                            name="ubah_status"
+                                                            class="btn btn-success btn-sm"
+                                                            onclick="return confirm('Yakin ingin mengaktifkan pelanggan ini?')">
+
+                                                        <i class="bi bi-person-check"></i>
+                                                        Aktifkan
+
+                                                    </button>
+
+                                                </form>
+
+                                            <?php endif; ?>
+
+                                        </td>
+
                                     </tr>
 
-                                <?php } ?>
+                                <?php endforeach; ?>
 
-                                <?php if (count($data_pelanggan) == 0) { ?>
+                                <?php if (count($data_pelanggan) == 0): ?>
 
                                     <tr>
-                                        <td colspan="5" class="text-center">
+                                        <td colspan="7" class="text-center">
                                             Belum ada data pelanggan.
                                         </td>
                                     </tr>
 
-                                <?php } ?>
+                                <?php endif; ?>
 
                             </tbody>
 

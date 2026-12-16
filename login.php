@@ -20,16 +20,24 @@ if (isset($_POST['login'])) {
 
     if ($user) {
 
-        $_SESSION['id_user'] = $user['id_user'];
-        $_SESSION['nama'] = $user['nama'];
-        $_SESSION['role'] = $user['role'];
+        // Cek status akun pelanggan
+        if ($user['role'] == "pelanggan" && $user['status'] == "nonaktif") {
 
-        if ($user['role'] == "admin") {
-            header("Location: admin/dashboard.php");
-            exit;
+            $pesan = "Akun Anda sedang dinonaktifkan. Silakan hubungi admin.";
+
         } else {
-            header("Location: pelanggan/dashboard.php");
-            exit;
+
+            $_SESSION['id_user'] = $user['id_user'];
+            $_SESSION['nama'] = $user['nama'];
+            $_SESSION['role'] = $user['role'];
+
+            if ($user['role'] == "admin") {
+                header("Location: admin/dashboard.php");
+                exit;
+            } else {
+                header("Location: pelanggan/dashboard.php");
+                exit;
+            }
         }
 
     } else {
@@ -65,7 +73,7 @@ if (isset($_POST['login'])) {
 
                 <?php if ($pesan != "") { ?>
                     <div class="alert alert-danger">
-                        <?= $pesan; ?>
+                        <?= htmlspecialchars($pesan); ?>
                     </div>
                 <?php } ?>
 
