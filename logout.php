@@ -14,6 +14,6 @@ header("Pragma: no-cache");
 header("Expires: 0");
 
 // Kembali ke halaman login
-header("Location: ../index.php");
+header("Location: ../grooming_hewan/index.php");
 exit;
 ?>
