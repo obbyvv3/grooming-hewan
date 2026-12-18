@@ -275,12 +275,6 @@ if (isset($_POST['simpan'])) {
         </div>
 
     </main>
-
-    <footer class="app-footer">
-        <strong>Copyright &copy; 2026 PetCare.</strong>
-        All rights reserved.
-    </footer>
-
 </div>
 
 <script src="../assets/js/adminlte.js"></script>

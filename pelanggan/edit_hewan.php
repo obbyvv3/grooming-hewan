@@ -240,13 +240,6 @@ if (isset($_POST['ubah'])) {
         </div>
 
     </main>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-        <strong>Copyright © 2026 PetCare.</strong>
-        All rights reserved.
-    </footer>
-
 </div>
 
 <script src="../assets/js/adminlte.js"></script>

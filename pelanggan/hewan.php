@@ -320,12 +320,6 @@ $data_hewan = $query->fetchAll(PDO::FETCH_ASSOC);
 
     </main>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-        <strong>Copyright © 2026 PetCare.</strong>
-        All rights reserved.
-    </footer>
-
 </div>
 
 <script src="../assets/js/adminlte.js"></script>

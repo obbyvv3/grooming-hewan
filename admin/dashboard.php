@@ -385,18 +385,6 @@ $total_menunggu = $pdo->query(
     </main>
     <!-- End Main Content -->
 
-
-    <!-- Footer -->
-    <footer class="app-footer">
-
-        <strong>
-            Copyright &copy; 2026 PetCare.
-        </strong>
-
-        All rights reserved.
-
-    </footer>
-
 </div>
 
 

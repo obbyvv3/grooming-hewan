@@ -270,13 +270,6 @@ $data_riwayat = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
 
     </main>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-        <strong>Copyright &copy; 2026 PetCare.</strong>
-        All rights reserved.
-    </footer>
-
 </div>
 
 <script src="../assets/js/adminlte.js"></script>
