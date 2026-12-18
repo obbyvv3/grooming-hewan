@@ -49,7 +49,7 @@ if (isset($_POST['register'])) {
                 "pelanggan"
             ]);
 
-            header("Location: login.php");
+            header("Location: ../grooming_hewan/index.php");
             exit;
         }
     }
